@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toko Kecilku</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 1.5rem 2rem;
+      text-align: center;
+    }
+
+    header h1 { font-size: 2rem; }
+    header p { opacity: 0.8; margin-top: 0.25rem; }
+
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+
+    h2 { margin-bottom: 1rem; color: #2c3e50; }
+
+    /* Grid Produk */
+    #product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover { transform: translateY(-4px); }
+
+    .product-card img {
+      width: 100%; height: 180px;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .product-card-body { padding: 1rem; }
+    .product-card h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+    .product-card p { color: #666; font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #27ae60;
+    }
+
+    .product-stock {
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 0.25rem;
+    }
+
+    .out-of-stock { color: #e74c3c; }
+
+    /* Form Pesanan */
+    #order-section {
+      background: white;
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 500px;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 0.8rem;
+      background: #2c3e50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    button[type="submit"]:hover { background: #34495e; }
+    button[type="submit"]:disabled { background: #aaa; cursor: not-allowed; }
+
+    #form-message {
+      margin-top: 1rem;
+      padding: 0.8rem;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .success { background: #d5f5e3; color: #1e8449; display: block !important; }
+    .error   { background: #fadbd8; color: #922b21; display: block !important; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #aaa;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🛍️ Toko Kecilku</h1>
+  <p>Produk buatan tangan, dikirim dengan cinta</p>
+</header>
+
+<main>
+
+  <!-- BAGIAN PRODUK -->
+  <section>
+    <h2>Produk Kami</h2>
+    <div id="product-grid">
+      <p id="loading-msg">Memuat produk...</p>
+    </div>
+  </section>
+
+  <!-- BAGIAN FORM PESANAN -->
+  <section>
+    <h2>Buat Pesanan</h2>
+    <div id="order-section">
+      <div class="form-group">
+        <label for="customer-name">Nama Lengkap</label>
+        <input type="text" id="customer-name" placeholder="Budi Santoso" required />
+      </div>
+      <div class="form-group">
+        <label for="customer-email">Alamat Email</label>
+        <input type="email" id="customer-email" placeholder="budi@email.com" required />
+      </div>
+      <div class="form-group">
+        <label for="product-select">Produk</label>
+        <select id="product-select">
+          <option value="">-- Pilih produk --</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="quantity">Jumlah</label>
+        <input type="number" id="quantity" value="1" min="1" max="10" required />
+      </div>
+      <button type="submit" id="submit-btn" onclick="submitOrder()">Pesan Sekarang</button>
+      <div id="form-message"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2024 Toko Kecilku · Hak cipta dilindungi</p>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
